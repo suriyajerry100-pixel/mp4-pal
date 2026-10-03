@@ -1,3 +1,4 @@
+import suriyaPortrait from "@/assets/suriya.png";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import {
   ArrowDownRight,
@@ -141,6 +142,7 @@ function TechCanvas() {
   return (
     <div className="tech-canvas" aria-hidden="true">
       <div className="tech-grid" />
+      <div className="tech-portrait"><img src={suriyaPortrait} alt="" loading="eager" /></div>
       <div className="tech-orbit tech-orbit-one"><span /></div>
       <div className="tech-orbit tech-orbit-two"><span /></div>
       <div className="tech-orbit tech-orbit-three"><span /></div>
