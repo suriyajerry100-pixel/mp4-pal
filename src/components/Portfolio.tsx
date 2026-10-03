@@ -1,4 +1,5 @@
 import suriyaPortrait from "@/assets/suriya.png";
+import { ContactForm } from "@/components/ContactForm";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import {
   ArrowDownRight,
@@ -299,8 +300,8 @@ export default function Portfolio() {
           <p className="eyebrow">HAVE AN IDEA OR OPPORTUNITY?</p>
           <h2>Let's build<br /><span>something.</span></h2>
           <p>Whether you have an interesting project, an internship opportunity, a startup idea, or simply want to connect — I'd love to hear from you.</p>
-          <div className="contact-actions"><a className="action-primary" href="mailto:">Let's talk <Mail size={17} /></a><a className="action-secondary" href="#linkedin" aria-label="LinkedIn profile placeholder">LinkedIn <Linkedin size={16} /></a></div>
-          <div className="social-placeholders" id="linkedin"><span>Email</span><span>LinkedIn</span><span>GitHub</span><span>Instagram</span></div>
+          <ContactForm />
+          <div className="contact-actions"><a className="action-secondary" href="https://www.linkedin.com/in/suriya-prakash-9123a1361/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Linkedin size={16} /></a></div>
         </div>
       </section>
 
