@@ -1,4 +1,4 @@
-import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -153,24 +153,6 @@ function TechCanvas() {
 }
 
 export default function Portfolio() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
-      { threshold: 0.12 },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
-
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <main className="portfolio-shell">
       <header className="site-header">
@@ -179,14 +161,14 @@ export default function Portfolio() {
           {navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
         </nav>
         <a className="nav-cta" href="#contact">Let's talk <ArrowDownRight size={15} /></a>
-        <IconButton className="menu-trigger" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={22} /></IconButton>
+        <a className="icon-button menu-trigger" href="#mobile-navigation" aria-label="Open menu"><Menu size={22} /></a>
       </header>
 
-      <div className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`} aria-hidden={!menuOpen}>
-        <div className="mobile-menu-top"><span>Navigate</span><IconButton onClick={closeMenu} aria-label="Close menu"><X size={22} /></IconButton></div>
+      <div className="mobile-menu" id="mobile-navigation">
+        <div className="mobile-menu-top"><span>Navigate</span><a className="icon-button" href="#top" aria-label="Close menu"><X size={22} /></a></div>
         <nav aria-label="Mobile navigation">
           {navItems.map((item, index) => (
-            <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}><span>0{index + 1}</span>{item}<ArrowRight /></a>
+            <a key={item} href={`#${item.toLowerCase()}`}><span>0{index + 1}</span>{item}<ArrowRight /></a>
           ))}
         </nav>
       </div>
