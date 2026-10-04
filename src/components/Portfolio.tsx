@@ -324,9 +324,40 @@ export default function Portfolio() {
         </div>
       </section>
 
+      <section className="light-section certifications-section" id="certifications">
+        <div className="section-inner">
+          <SectionLabel index="05">Certificates</SectionLabel>
+          <div className="projects-heading" data-reveal>
+            <h2>Earned along <span>the way.</span></h2>
+            <p>Certificates from symposiums, conferences, competitions, courses, and internships.</p>
+          </div>
+          <div className="cert-grid">
+            {certificates.map((cert, index) => (
+              <a className="cert-card" key={cert.title} href={`#cert-${index + 1}`} data-reveal>
+                <div className="cert-thumb"><img src={cert.src} alt={`${cert.title} certificate`} loading="lazy" /></div>
+                <div className="cert-info">
+                  <span>0{index + 1}</span>
+                  <div><h3>{cert.title}</h3><p>{cert.issuer}</p></div>
+                  <em>{cert.date}</em>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+        {certificates.map((cert, index) => (
+          <a className="cert-lightbox" key={cert.title} id={`cert-${index + 1}`} href="#certifications" aria-label={`Close ${cert.title} certificate view`}>
+            <span className="cert-lightbox-close" aria-hidden="true"><X size={20} /></span>
+            <figure>
+              <img src={cert.src} alt={`${cert.title} certificate`} />
+              <figcaption><strong>{cert.title}</strong><span>{cert.issuer} · {cert.date}</span></figcaption>
+            </figure>
+          </a>
+        ))}
+      </section>
+
       <section className="light-section achievements-section" id="achievements">
         <div className="section-inner">
-          <SectionLabel index="05">Achievements</SectionLabel>
+          <SectionLabel index="06">Achievements</SectionLabel>
           <div className="achievement-heading" data-reveal><h2>Small wins.<br /><span>Real momentum.</span></h2><Award size={60} strokeWidth={1} /></div>
           <div className="achievement-grid">
             {achievements.map((item, index) => {
@@ -348,7 +379,7 @@ export default function Portfolio() {
 
       <section className="light-section next-section">
         <div className="section-inner next-layout" data-reveal>
-          <div><SectionLabel index="06">Current direction</SectionLabel><h2>What's <span>next?</span></h2></div>
+          <div><SectionLabel index="07">Current direction</SectionLabel><h2>What's <span>next?</span></h2></div>
           <div className="next-copy"><p>I'm currently exploring where AI, software, automation, and entrepreneurship can take me.</p><div className="opportunity-list">{["AI/ML Internships", "Software Development", "AI Automation Projects", "Freelance Work", "Startup Opportunities", "Hackathons & Collaborations", "Technology-driven Businesses", "Networking"].map((item) => <span key={item}>{item}</span>)}</div><blockquote>“I'm not trying to have everything figured out yet. I'm focused on building, learning, and finding the direction that fits me best.”</blockquote></div>
         </div>
       </section>
