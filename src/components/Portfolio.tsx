@@ -1,3 +1,11 @@
+import certDeeppebble from "@/assets/cert-deeppebble.png.asset.json";
+import certEaswari from "@/assets/cert-easwari.png.asset.json";
+import certIei from "@/assets/cert-iei.png.asset.json";
+import certIste from "@/assets/cert-iste.png.asset.json";
+import certNptel from "@/assets/cert-nptel.png.asset.json";
+import certRmdexpo from "@/assets/cert-rmdexpo.png.asset.json";
+import certSrm from "@/assets/cert-srm.png.asset.json";
+import certToptech from "@/assets/cert-toptech.png.asset.json";
 import suriyaPortrait from "@/assets/suriya.png";
 import { ContactForm } from "@/components/ContactForm";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
@@ -25,7 +33,7 @@ import {
   X,
 } from "lucide-react";
 
-const navItems = ["About", "Experience", "Projects", "Skills", "Achievements", "Contact"];
+const navItems = ["About", "Experience", "Projects", "Skills", "Certificates", "Achievements", "Contact"];
 
 const projects = [
   {
@@ -93,6 +101,57 @@ const skillGroups = [
   { index: "01", title: "Technology", items: ["HTML / CSS", "AI Tools", "AI Automation — Learning"] },
   { index: "02", title: "Digital & Marketing", items: ["SEO", "GEO", "Meta Ads", "Canva", "Digital Marketing"] },
   { index: "03", title: "Business & Communication", items: ["Cold Calling", "Client Outreach", "Communication", "Freelancing", "Lead Generation"] },
+];
+
+const certificates = [
+  {
+    src: certEaswari.url,
+    title: "Paper Presentation — SteganoS'25",
+    issuer: "Easwari Engineering College · National Level Technical Symposium",
+    date: "Nov 2025",
+  },
+  {
+    src: certSrm.url,
+    title: "Paper Presentation — AI-SDSC'25",
+    issuer: "SRM Institute of Science & Technology, Ramapuram · National Conference on AI for Sustainable Development & Smart Cities",
+    date: "Dec 2025",
+  },
+  {
+    src: certIste.url,
+    title: "Srinivasa Ramanujan Mathematical Competition",
+    issuer: "ISTE Tamilnadu Section · National Level, Chapter Level",
+    date: "Jan 2026",
+  },
+  {
+    src: certNptel.url,
+    title: "NPTEL Elite — Soft Skill Development",
+    issuer: "IIT Kharagpur · SWAYAM · 8-week course, consolidated score 70%",
+    date: "Jan — Mar 2026",
+  },
+  {
+    src: certRmdexpo.url,
+    title: "Project Expo 2026 — Appreciation",
+    issuer: "R.M.D. Engineering College · National Science Day Celebrations",
+    date: "Mar 2026",
+  },
+  {
+    src: certDeeppebble.url,
+    title: "Frontend Developer Internship",
+    issuer: "DeepPebbleTech · 1-month internship program",
+    date: "Jun 2026",
+  },
+  {
+    src: certToptech.url,
+    title: "Fullstack / Java Internship",
+    issuer: "Top Tech Developers · Internship training program",
+    date: "Jun — Jul 2026",
+  },
+  {
+    src: certIei.url,
+    title: "Students' Chapter Membership",
+    issuer: "The Institution of Engineers (India) · R.M.D. Engineering College",
+    date: "Valid up to 2029",
+  },
 ];
 
 const achievements = [
@@ -265,9 +324,40 @@ export default function Portfolio() {
         </div>
       </section>
 
+      <section className="light-section certifications-section" id="certifications">
+        <div className="section-inner">
+          <SectionLabel index="05">Certificates</SectionLabel>
+          <div className="projects-heading" data-reveal>
+            <h2>Earned along <span>the way.</span></h2>
+            <p>Certificates from symposiums, conferences, competitions, courses, and internships.</p>
+          </div>
+          <div className="cert-grid">
+            {certificates.map((cert, index) => (
+              <a className="cert-card" key={cert.title} href={`#cert-${index + 1}`} data-reveal>
+                <div className="cert-thumb"><img src={cert.src} alt={`${cert.title} certificate`} loading="lazy" /></div>
+                <div className="cert-info">
+                  <span>0{index + 1}</span>
+                  <div><h3>{cert.title}</h3><p>{cert.issuer}</p></div>
+                  <em>{cert.date}</em>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+        {certificates.map((cert, index) => (
+          <a className="cert-lightbox" key={cert.title} id={`cert-${index + 1}`} href="#certifications" aria-label={`Close ${cert.title} certificate view`}>
+            <span className="cert-lightbox-close" aria-hidden="true"><X size={20} /></span>
+            <figure>
+              <img src={cert.src} alt={`${cert.title} certificate`} />
+              <figcaption><strong>{cert.title}</strong><span>{cert.issuer} · {cert.date}</span></figcaption>
+            </figure>
+          </a>
+        ))}
+      </section>
+
       <section className="light-section achievements-section" id="achievements">
         <div className="section-inner">
-          <SectionLabel index="05">Achievements</SectionLabel>
+          <SectionLabel index="06">Achievements</SectionLabel>
           <div className="achievement-heading" data-reveal><h2>Small wins.<br /><span>Real momentum.</span></h2><Award size={60} strokeWidth={1} /></div>
           <div className="achievement-grid">
             {achievements.map((item, index) => {
@@ -289,7 +379,7 @@ export default function Portfolio() {
 
       <section className="light-section next-section">
         <div className="section-inner next-layout" data-reveal>
-          <div><SectionLabel index="06">Current direction</SectionLabel><h2>What's <span>next?</span></h2></div>
+          <div><SectionLabel index="07">Current direction</SectionLabel><h2>What's <span>next?</span></h2></div>
           <div className="next-copy"><p>I'm currently exploring where AI, software, automation, and entrepreneurship can take me.</p><div className="opportunity-list">{["AI/ML Internships", "Software Development", "AI Automation Projects", "Freelance Work", "Startup Opportunities", "Hackathons & Collaborations", "Technology-driven Businesses", "Networking"].map((item) => <span key={item}>{item}</span>)}</div><blockquote>“I'm not trying to have everything figured out yet. I'm focused on building, learning, and finding the direction that fits me best.”</blockquote></div>
         </div>
       </section>
