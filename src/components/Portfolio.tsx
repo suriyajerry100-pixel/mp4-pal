@@ -1,3 +1,11 @@
+import certDeeppebble from "@/assets/cert-deeppebble.png.asset.json";
+import certEaswari from "@/assets/cert-easwari.png.asset.json";
+import certIei from "@/assets/cert-iei.png.asset.json";
+import certIste from "@/assets/cert-iste.png.asset.json";
+import certNptel from "@/assets/cert-nptel.png.asset.json";
+import certRmdexpo from "@/assets/cert-rmdexpo.png.asset.json";
+import certSrm from "@/assets/cert-srm.png.asset.json";
+import certToptech from "@/assets/cert-toptech.png.asset.json";
 import suriyaPortrait from "@/assets/suriya.png";
 import { ContactForm } from "@/components/ContactForm";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
@@ -25,7 +33,7 @@ import {
   X,
 } from "lucide-react";
 
-const navItems = ["About", "Experience", "Projects", "Skills", "Achievements", "Contact"];
+const navItems = ["About", "Experience", "Projects", "Skills", "Certificates", "Achievements", "Contact"];
 
 const projects = [
   {
@@ -93,6 +101,57 @@ const skillGroups = [
   { index: "01", title: "Technology", items: ["HTML / CSS", "AI Tools", "AI Automation — Learning"] },
   { index: "02", title: "Digital & Marketing", items: ["SEO", "GEO", "Meta Ads", "Canva", "Digital Marketing"] },
   { index: "03", title: "Business & Communication", items: ["Cold Calling", "Client Outreach", "Communication", "Freelancing", "Lead Generation"] },
+];
+
+const certificates = [
+  {
+    src: certEaswari.url,
+    title: "Paper Presentation — SteganoS'25",
+    issuer: "Easwari Engineering College · National Level Technical Symposium",
+    date: "Nov 2025",
+  },
+  {
+    src: certSrm.url,
+    title: "Paper Presentation — AI-SDSC'25",
+    issuer: "SRM Institute of Science & Technology, Ramapuram · National Conference on AI for Sustainable Development & Smart Cities",
+    date: "Dec 2025",
+  },
+  {
+    src: certIste.url,
+    title: "Srinivasa Ramanujan Mathematical Competition",
+    issuer: "ISTE Tamilnadu Section · National Level, Chapter Level",
+    date: "Jan 2026",
+  },
+  {
+    src: certNptel.url,
+    title: "NPTEL Elite — Soft Skill Development",
+    issuer: "IIT Kharagpur · SWAYAM · 8-week course, consolidated score 70%",
+    date: "Jan — Mar 2026",
+  },
+  {
+    src: certRmdexpo.url,
+    title: "Project Expo 2026 — Appreciation",
+    issuer: "R.M.D. Engineering College · National Science Day Celebrations",
+    date: "Mar 2026",
+  },
+  {
+    src: certDeeppebble.url,
+    title: "Frontend Developer Internship",
+    issuer: "DeepPebbleTech · 1-month internship program",
+    date: "Jun 2026",
+  },
+  {
+    src: certToptech.url,
+    title: "Fullstack / Java Internship",
+    issuer: "Top Tech Developers · Internship training program",
+    date: "Jun — Jul 2026",
+  },
+  {
+    src: certIei.url,
+    title: "Students' Chapter Membership",
+    issuer: "The Institution of Engineers (India) · R.M.D. Engineering College",
+    date: "Valid up to 2029",
+  },
 ];
 
 const achievements = [
