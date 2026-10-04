@@ -18,7 +18,7 @@ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
   const email = String(data.get("email") ?? "").trim();
   const message = String(data.get("message") ?? "").trim();
   const setStatus = (text: string, state: string) => {
-    if (status) { status.textContent = text; status.dataset.state = state; }
+    if (status) { status.textContent = text; status.dataset["state"] = state; }
   };
 
   if (String(data.get("company") ?? "")) return; // honeypot
