@@ -2,7 +2,7 @@ import type { FormEvent } from "react";
 
 const EMAILJS = {
   serviceId: "service_brheuja",
-  templateId: "template_me11y7a",
+  templateId: "template_8xa6b9b",
   publicKey: "Q5Ejh-2Aa4WLCUMhe",
 };
 
