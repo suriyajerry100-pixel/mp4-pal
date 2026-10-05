@@ -6,7 +6,7 @@ import certNptel from "@/assets/cert-nptel.png.asset.json";
 import certRmdexpo from "@/assets/cert-rmdexpo.png.asset.json";
 import certSrm from "@/assets/cert-srm.png.asset.json";
 import certToptech from "@/assets/cert-toptech.png.asset.json";
-import suriyaPortrait from "@/assets/suriya.png";
+import introduction from "@/assets/suriya-introduction.png.asset.json";
 import { ContactForm } from "@/components/ContactForm";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import {
@@ -34,6 +34,8 @@ import {
 } from "lucide-react";
 
 const navItems = ["About", "Experience", "Projects", "Skills", "Certificates", "Achievements", "Contact"];
+const sectionHref = (item: string) => item === "Certificates" ? "#certifications" : `#${item.toLowerCase()}`;
+const linkedInUrl = "https://www.linkedin.com/in/suriya-prakash-9123a1361/";
 
 const projects = [
   {
@@ -198,29 +200,20 @@ function ProjectVisual({ type }: { type: string }) {
   );
 }
 
-function TechCanvas() {
-  return (
-    <div className="tech-canvas" aria-hidden="true">
-      <div className="tech-grid" />
-      <div className="tech-portrait"><img src={suriyaPortrait} alt="" loading="eager" /></div>
-      <div className="tech-orbit tech-orbit-one"><span /></div>
-      <div className="tech-orbit tech-orbit-two"><span /></div>
-      <div className="tech-orbit tech-orbit-three"><span /></div>
-      <div className="tech-node tech-node-a">AI</div>
-      <div className="tech-node tech-node-b">01</div>
-      <div className="tech-node tech-node-c">ML</div>
-      <div className="tech-caption"><span className="status-dot" />SYSTEM: EXPLORING</div>
-    </div>
-  );
-}
-
 export default function Portfolio() {
   return (
     <main className="portfolio-shell">
+      <section className="introduction-section" id="top" aria-labelledby="introduction-title">
+        <h1 id="introduction-title" className="sr-only">Hi, I’m Suriya — Suriya Prakash S</h1>
+        <img className="introduction-image" src={introduction.url} alt="Suriya Prakash S. I’m curious about a lot of things, and I like turning that curiosity into something real. Explorer: AI, software, ideas, and everything in between." fetchPriority="high" />
+        <a className="introduction-email" href="mailto:suriyajerry100@gmail.com" aria-label="Email Suriya" />
+        <a className="introduction-phone" href="tel:+917200759435" aria-label="Call Suriya" />
+        <a className="introduction-next" href="#introduction-details" aria-label="Explore the portfolio"><ArrowDownRight size={20} /></a>
+      </section>
       <header className="site-header">
         <a href="#top" className="brand-mark" aria-label="Suriya Prakash S, home">SP<span>.</span></a>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
+          {navItems.map((item) => <a key={item} href={sectionHref(item)}>{item}</a>)}
         </nav>
         <a className="nav-cta" href="#contact">Let's talk <ArrowDownRight size={15} /></a>
         <a className="icon-button menu-trigger" href="#mobile-navigation" aria-label="Open menu"><Menu size={22} /></a>
@@ -230,24 +223,23 @@ export default function Portfolio() {
         <div className="mobile-menu-top"><span>Navigate</span><a className="icon-button" href="#top" aria-label="Close menu"><X size={22} /></a></div>
         <nav aria-label="Mobile navigation">
           {navItems.map((item, index) => (
-            <a key={item} href={`#${item.toLowerCase()}`}><span>0{index + 1}</span>{item}<ArrowRight /></a>
+            <a key={item} href={sectionHref(item)}><span>0{index + 1}</span>{item}<ArrowRight /></a>
           ))}
         </nav>
       </div>
 
-      <section className="hero-section" id="top">
+      <section className="hero-section secondary-introduction" id="introduction-details">
         <div className="hero-noise" aria-hidden="true" />
         <div className="hero-copy">
           <div className="availability"><span className="status-dot" /> Open to ideas, internships & collaborations</div>
           <p className="hero-kicker">AI/ML STUDENT · BUILDER · CO-FOUNDER</p>
-          <h1><span>Building with AI.</span><strong>Exploring what's next.</strong></h1>
+          <h2><span>Building with AI.</span><strong>Exploring what's next.</strong></h2>
           <p className="hero-intro">A second-year AI & Machine Learning student turning curiosity into projects, startup experience, and practical experiments.</p>
           <div className="hero-actions">
             <a className="action-primary" href="#projects">View my work <ArrowDownRight size={17} /></a>
             <a className="action-secondary" href="#contact">Let's connect</a>
           </div>
         </div>
-        <TechCanvas />
         <div className="hero-footer">
           <span>Currently exploring</span>
           <p>AI/ML · Software Development · AI Automation · Entrepreneurship</p>
@@ -272,6 +264,11 @@ export default function Portfolio() {
             <div><h3>B.Tech — Artificial Intelligence & Machine Learning</h3><p>R.M.D. Engineering College</p></div>
             <p>2026 — 2029<br />Expected graduation</p>
           </div>
+          <dl className="academic-results" aria-label="Academic results" data-reveal>
+            <div><dt>10th marks</dt><dd>89.8<span>%</span></dd></div>
+            <div><dt>12th marks</dt><dd>85.1<span>%</span></dd></div>
+            <div><dt>College CGPA</dt><dd>7.75</dd></div>
+          </dl>
         </div>
       </section>
 
@@ -391,7 +388,7 @@ export default function Portfolio() {
           <h2>Let's build<br /><span>something.</span></h2>
           <p>Whether you have an interesting project, an internship opportunity, a startup idea, or simply want to connect — I'd love to hear from you.</p>
           <ContactForm />
-          <div className="contact-actions"><a className="action-secondary" href="https://www.linkedin.com/in/suriya-prakash-9123a1361/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Linkedin size={16} /></a></div>
+           <div className="contact-actions"><a className="action-secondary" href={linkedInUrl} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Linkedin size={16} /></a></div>
         </div>
       </section>
 

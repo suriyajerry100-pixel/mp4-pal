@@ -256,3 +256,37 @@ footer { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; g
 .cert-lightbox-close:hover { border-color: var(--cyan); color: var(--cyan); }
 @media (max-width: 900px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .certifications-section { padding-block: 80px; } .cert-grid { grid-template-columns: 1fr; margin-top: 44px; } }
+
+/* Uploaded opening artwork and retained introduction */
+.introduction-section { position: relative; background: var(--ink); }
+.introduction-image { display: block; width: 100%; height: auto; }
+.introduction-email, .introduction-phone { position: absolute; bottom: 5%; height: 6%; }
+.introduction-email { left: 2%; width: 24%; }
+.introduction-phone { right: 2%; width: 20%; }
+.introduction-next { position: absolute; bottom: 1%; left: calc(50% - 20px); display: grid; place-items: center; width: 40px; height: 32px; color: var(--paper); }
+.site-header { position: sticky; top: 10px; left: auto; margin: 12px auto 0; transform: none; }
+.portfolio-shell section[id] { scroll-margin-top: 90px; }
+.secondary-introduction { min-height: 620px; height: auto; max-height: none; padding-top: 85px; padding-bottom: 130px; }
+.secondary-introduction::before { display: none; }
+.secondary-introduction .hero-copy { width: min(100%, 1040px); }
+.secondary-introduction .availability { margin-bottom: 30px; }
+.secondary-introduction h2 { margin: 20px 0 26px; font-size: 82px; font-weight: 700; line-height: 1; letter-spacing: 0; }
+.secondary-introduction h2 span, .secondary-introduction h2 strong { display: block; }
+.secondary-introduction h2 strong { color: transparent; -webkit-text-stroke: 1px var(--paper); font-weight: 600; }
+.academic-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 0; border-block: 1px solid var(--paper-muted); }
+.academic-results > div { padding: 28px; border-right: 1px solid var(--paper-muted); }
+.academic-results > div:first-child { padding-left: 0; }
+.academic-results > div:last-child { border-right: 0; }
+.academic-results dt { color: var(--paper-muted); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; }
+.academic-results dd { margin: 12px 0 0; font-size: 40px; font-weight: 700; }
+.academic-results dd span { margin-left: 4px; font-size: 22px; }
+@media (max-width: 900px) { .secondary-introduction h2 { font-size: 58px; } }
+@media (max-width: 600px) {
+  .secondary-introduction { min-height: 580px; padding-top: 55px; }
+  .secondary-introduction h2 { font-size: 42px; }
+  .academic-results > div { padding: 22px 10px; }
+  .academic-results dt { font-size: 9px; }
+  .academic-results dd { font-size: 28px; }
+  .academic-results dd span { font-size: 16px; }
+  .introduction-next { bottom: 0; height: 22px; }
+}
