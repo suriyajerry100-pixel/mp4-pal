@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Keep the portfolio as a single-page, section-anchored experience because its editorial scroll narrative is the core interaction.
+- Use a shared section-link mapping for desktop and mobile navigation so display names cannot diverge from section IDs.
+- Keep the uploaded opening artwork separate from the retained introduction and About content so the original scroll narrative remains intact.
