@@ -1,5 +1,6 @@
 # Portfolio updates
-- [x] Add uploaded introduction as first screen and remove former circular portrait; preserve About.
-- [x] Add 10th 89.8%, 12th 85.1%, college CGPA 7.75.
-- [x] Fix Certificates navigation and LinkedIn destination.
-- [x] Verify opening screen and navigation.
+- [x] Redesign the homepage as an editorial, portrait-led personal portfolio.
+- [x] Replace generic hero copy and move Selected Work directly below the hero.
+- [x] Preserve About, education, project details, certificates, contact form, and links.
+- [x] Add the requested project, experience, and milestone narrative.
+- [ ] Verify homepage layout, project interactions, navigation, and mobile rendering.
