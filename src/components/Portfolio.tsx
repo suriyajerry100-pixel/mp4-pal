@@ -15,15 +15,11 @@ import {
   Award,
   BookOpen,
   BrainCircuit,
-  BriefcaseBusiness,
   Camera,
-  ChevronRight,
   Code2,
   Dumbbell,
-  ExternalLink,
   Lightbulb,
   Linkedin,
-  Mail,
   Menu,
   MessageCircle,
   Mic2,
@@ -319,10 +315,6 @@ export default function Portfolio() {
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="light-section achievements-section" id="achievements">
-        <div className="section-inner">
         {certificates.map((cert, index) => (
           <a className="cert-lightbox" key={cert.title} id={`cert-${index + 1}`} href="#certifications" aria-label={`Close ${cert.title} certificate view`}>
             <span className="cert-lightbox-close" aria-hidden="true"><X size={20} /></span>
