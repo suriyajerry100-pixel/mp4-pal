@@ -489,6 +489,8 @@ footer { grid-template-columns: 1fr 1fr auto; padding: 34px max(calc((100% - 118
 
 @media (max-width: 900px) {
   .site-header { width: calc(100% - 40px); }
+  .desktop-nav { display: none; }
+  .menu-trigger { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); }
   .hero-section { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 36px; min-height: 600px; padding: 44px 0 82px; }
   .hero-copy { width: auto; }
   .hero-copy h1 { font-size: 66px; }
