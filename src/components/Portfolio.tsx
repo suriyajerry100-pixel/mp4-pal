@@ -207,7 +207,7 @@ export default function Portfolio() {
       <section className="hero-section" id="top" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="hero-kicker">AI · SOFTWARE · EXPERIMENTS</p>
-          <h1 id="hero-title">I like figuring<br />things out.</h1>
+          <h1 id="hero-title">Just getting<br />started.</h1>
           <p className="hero-intro">Somewhere between AI, software, automation and ideas.</p>
           <a className="hero-link" href="#work">Selected work <ArrowDownRight size={17} /></a>
         </div>
